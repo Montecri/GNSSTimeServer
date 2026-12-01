@@ -160,7 +160,8 @@ This is the maker-friendly heart both devices share: you can read their health a
 - **AllyStar TAU1201** GNSS module, configured in timing mode
 - **IP101** Ethernet PHY (on-board on the EV-Board variant used here)
 - 1.3″ SH1106 OLED (128×64, I²C, address `0x78`)
-- Momentary push button · 5 mm LEDs (lock + PPS) with current-limiting resistors
+- Momentary push button
+- 5 mm LEDs (lock + PPS) with current-limiting resistors
 - Active GPS antenna with clear sky view
 - RJ45 cable (Cat 5e+, for back-to-back testing - No crossover needed for connecting two JC-ESP32P4-M3-DEV since they are MDI/MDIX)
 - 5 V supply (USB-C)
