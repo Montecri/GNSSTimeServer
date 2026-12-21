@@ -1208,7 +1208,7 @@ void handleJSON()
 {
   safeSyslogf(LOG_INFO, "JSON requested from %s", server.client().remoteIP().toString().c_str());
 
-  char webpage[3072];
+  static char webpage[3072];
   char timestr[32];
 
   // Build string for web UI
