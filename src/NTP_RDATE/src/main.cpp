@@ -59,13 +59,13 @@ uint8_t u8log_buffer[U8LOG_WIDTH * U8LOG_HEIGHT];
 #include <ESP8266WebServer.h>
 #include <SoftwareSerial.h>
 
-#define HOSTNAME "GNSSTimeServerV1" // Hostname used for syslog and DHCP
+#define HOSTNAME "GNSSTimeServerV12" // Hostname used for syslog and DHCP
 
 ESP8266WebServer server(80);
-SoftwareSerial ss(D7, D8); // Serial GPS handler
-#define PPS_LED 10
-#define LOCK_LED 0U    // ESP8266 D3
-#define WIFI_BUTTON 2U // ESP8266 D4
+SoftwareSerial ss(13, 15); // Serial GPS handler, Tx GPIO13-D7, Rx GPIO15-D8. D7, D8 ESP8266 NodeMCU
+#define PPS_LED 16 // GPIO16-ESP-07, 10 ESP8266 NodeMCU
+#define LOCK_LED 0U // GPIO0 ESP-07 , 0U / D3 ESP8266
+#define WIFI_BUTTON 2U // GPIO2 ESP-07, D4 ESP8266
 #define AP_CHANNEL 1
 
 volatile long int pps_blink_time = 0;
@@ -81,7 +81,7 @@ volatile long int pps_blink_time = 0;
 HardwareSerial ss(2);
 WebServer server(80);
 
-#define PPS_LED 27
+#define PPS_LED 16 //GPIO16-ESP-07, 27 ESP8266 NodeMCU
 
 //  Replaced with ISR safe function
 volatile TickType_t pps_blink_time = 0;
@@ -1208,7 +1208,7 @@ void handleJSON()
 {
   safeSyslogf(LOG_INFO, "JSON requested from %s", server.client().remoteIP().toString().c_str());
 
-  char webpage[3072];
+  static char webpage[3072];
   char timestr[32];
 
   // Build string for web UI
