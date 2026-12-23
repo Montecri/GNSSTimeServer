@@ -62,9 +62,9 @@ uint8_t u8log_buffer[U8LOG_WIDTH * U8LOG_HEIGHT];
 #define HOSTNAME "GNSSTimeServerV1" // Hostname used for syslog and DHCP
 
 ESP8266WebServer server(80);
-SoftwareSerial ss(13, 15); // Serial GPS handler, Tx GPIO13-D7, Rx GPIO15-D8. D7, D8 ESP8266 NodeMCU
+SoftwareSerial ss(13, 15); // ESP8266 RX: GPIO13 (D7), TX: GPIO15 (D8)
 
-#if defined(BOARD_ESP07) || defined(ARDUINO_ESP8266_ESP07)
+#if defined(ARDUINO_ESP8266_ESP07)
   #define PPS_LED 16 // GPIO16 for ESP-07
 #else
   #define PPS_LED 10 // GPIO10 (SD3) for ESP8266 NodeMCU
