@@ -1,4 +1,5 @@
-.vscode/extensions.json.pio
+.vscode/extensions.json
+.pio
 .cache
 .dummy
 .vscode/.browse.c_cpp.db*
