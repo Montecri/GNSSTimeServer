@@ -1,4 +1,4 @@
-.pio
+.vscode/extensions.json.pio
 .cache
 .dummy
 .vscode/.browse.c_cpp.db*
@@ -6,3 +6,6 @@
 .vscode/launch.json
 .vscode/ipch
 compile_commands.json
+# Python cache files
+__pycache__/
+*.pyc
