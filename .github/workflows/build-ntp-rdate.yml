@@ -64,6 +64,7 @@ jobs:
           mv .pio/build/ESP32Duino/firmware.bin .pio/build/ESP32Duino/firmware-ESP32Duino-$V.bin
           mv .pio/build/Amica/firmware.bin .pio/build/Amica/firmware-Amica-$V.bin
           mv .pio/build/ESP32Duino_Ethernet/firmware.bin .pio/build/ESP32Duino_Ethernet/firmware-ESP32Duino_Ethernet-$V.bin
+          mv .pio/build/ESP-07/firmware.bin .pio/build/ESP-07/firmware-ESP-07-$V.bin
 
       - name: Archive production artifacts
         uses: actions/upload-artifact@v4
