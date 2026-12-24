@@ -123,7 +123,7 @@
 
 ## 🧰 Parts list
 
-- Amica NodeMCU (ESP8266 / ESP-12) **or** ESP32Duino (ESP32-WROOM-32)
+- Amica NodeMCU (ESP8266 / ESP-12), ESP-07 (ESP8266), **or** ESP32Duino (ESP32-WROOM-32)
 - DS3231 RTC
 - **GNSS module. Tested with:** Neo-6m V2 · ATGM336H · ZKMICRO AT6558D · TOPGNSS Allystar TAU1201
 - 1.3" SH1106 OLED Display
@@ -193,6 +193,7 @@ Libraries:
 
 - @mmarkin
 - @sjthespian
+- @robert34122
 
 ---
 
@@ -201,6 +202,34 @@ Libraries:
 <b>ESP8266 Wiring Diagram:</b>
 
 ![sketch_bb-menor](https://user-images.githubusercontent.com/38574378/117375890-66f3f400-aea6-11eb-9389-1b9b0b01f88f.png)
+
+<br/><br/>
+
+<b>ESP-07 (ESP8266) Wiring Diagram:</b>
+
+Robert ([@robert34122](https://github.com/robert34122)) built this NTP/RDATE server with a standalone ESP-07 module. To build the firmware, select the [`ESP-07` environment](src/NTP_RDATE/platformio.ini) in PlatformIO.
+
+Connect the GNSS receiver's PPS output to **GPIO12**. The ESP-07 uses **GPIO16** for the PPS LED.
+
+> [!NOTE]
+> The diagram shows an SSD1306 OLED. The firmware uses the SH1106 driver by default. For an SSD1306 display, uncomment the SSD1306 constructor in [`main.cpp`](src/NTP_RDATE/src/main.cpp) and comment out the SH1106 constructor before compiling.
+
+![ESP-07 wiring diagram with the NEO-6M receiver, DS3231 clock, OLED display, status LEDs and programming jumper](images/ESP-07_diagram_ra.png)
+
+> [!IMPORTANT]
+> **ESP-07 – Programming jumper (`JP for load`)**
+>
+> Leave the jumper **open** for normal operation and OTA updates.
+>
+> To program the module over USB-to-serial, power it off, install the jumper, then power it on. The jumper holds GPIO0 low at startup, so the ESP-07 enters the serial bootloader.
+>
+> After flashing, power off the module, remove the jumper, then power it back on to run the firmware.
+>
+> Resetting with the jumper installed does **not** erase the firmware. It starts the serial bootloader again.
+
+**Robert's completed ESP-07 time server**
+
+![Robert's ESP-07 time server in a white enclosure with an OLED showing UTC and three status LEDs](images/foto1_ra.jpg)
 
 <br/><br/>
 
